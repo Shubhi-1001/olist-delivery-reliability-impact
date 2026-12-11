@@ -1,0 +1,38 @@
+From: Head of Marketplace Operations
+To: Data Analytics (you)
+Subject: Delivery performance review: need findings by end of next week
+
+Hi,
+
+We've had a rise in customer complaints and I keep hearing "delivery" as the reason, but I can't tell if it's a real pattern or a few loud cases. Before I take this to the leadership meeting, I need you to look into it properly.
+
+What I need to know
+
+How bad is the delivery problem, and is it getting better or worse?
+Where is it concentrated: particular regions, categories, or sellers?
+Is the problem on the seller side (late handover), the carrier side (slow transit), or are we promising dates we can't meet?
+Does late delivery actually hurt customer satisfaction and repeat business, or are we just assuming it does?
+What is it costing us, and what would it be worth to fix the worst of it?
+
+What I'd like back
+
+A one-page summary memo I can read in five minutes and forward to leadership.
+A dashboard I can open and filter myself, ideally three pages: headline numbers, where it breaks, and a seller view.
+A simple impact model in Excel where I can change the assumptions and see the effect (I don't trust a single number).
+Your recommendations, ranked, with a rough cost and expected benefit for each, and how we'd know it worked.
+A short note on data limitations and anything you assumed, so I know how much weight to put on the numbers.
+The supporting work (queries and analysis) saved somewhere your colleagues can reproduce it.
+
+Constraints and preferences
+
+I'm not technical. Please explain things plainly and tell me what to do, not just what you found.
+We don't have cost or margin data for this. Where you need an assumption, state it and show me what happens if it's wrong.
+If the data can't answer one of my questions, say so rather than stretching it.
+I'd rather see three solid findings than twenty observations.
+Don't tell me "reviews are lower when deliveries are late." I know that. Tell me how much, for whom, and what we should do about it.
+
+Timeline
+Draft findings in 5 working days, final in 8. I'd like a quick check-in on day 3 so we can adjust if the data takes you somewhere unexpected.
+
+Thanks,
+Head of Marketplace Operations
