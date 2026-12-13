@@ -123,7 +123,7 @@ The analysis is organised around five questions, which map to the sections below
 
 #### The 100+ day outliers
 
-Delivered orders with a delay of 100 days or more (**121 orders**) were checked for date errors (delivery, estimate, approval or handover before purchase; handover after delivery; missing approval or handover dates).
+Delivered orders with a delay of 50 days or more (**121 orders**) were checked for date errors (delivery, estimate, approval or handover before purchase; handover after delivery; missing approval or handover dates).
 
 - No date-entry errors cluster in these orders, so there is **no basis for excluding them**.
 - About **95%** (115 orders) spent more than 30 days in transit after handover to the carrier; 3 were slow at handover only and 3 were slow at both stages.
@@ -136,7 +136,7 @@ Delivered orders with a delay of 100 days or more (**121 orders**) were checked 
 - Window January 2017 to August 2018, delivered orders, minimum 30 orders per entity.
 - **Lift** = entity share of late orders divided by entity share of orders (equivalently, entity late rate divided by overall late rate). 1.0 is a fair share. It sees frequency only; the late score also sees severity.
 - Entities are ranked by volume first, then checked for disproportionate lateness. This replaces an earlier ranking by number of delays, which selected on the outcome (see [dead ends](#9-dead-ends-and-what-surprised-me)).
-- Dispersion beyond chance is measured with the dispersion ratio phi and a noise-corrected spread tau, and funnel plots (late rate against volume, with 95% and 99.8% limits, and a widened-limits version) flag entities later than chance explains.
+- Dispersion beyond chance is measured with funnel plots (late rate against volume, with 95% and 99.8% limits, and a widened-limits version) flag entities later than chance explains.
 - Sellers and categories use an **order-and-entity pair** counting rule: an order with items from two sellers appears under both.
 
 **Persistence check: do the worst entities stay the worst?** Period 1 is 2017 and period 2 is January to August 2018. An entity is flagged when it has at least 30 orders and the lower end of its 95% interval for late rate is above that period's overall late rate. Only entities with at least 30 orders in both periods are compared.
@@ -149,18 +149,17 @@ Delivered orders with a delay of 100 days or more (**121 orders**) were checked 
 
 **Top-10 overlap** (how many of the 10 highest late-rate entities appear in both periods, against what random lists would give):
 
-| Dimension | Eligible | Overlap | Expected by chance | Chance of at least this overlap |
+| Dimension | Eligible | Overlap | Expected by chance |
 |---|---|---|---|---|
-| States | 25 | 6 | 4.0 | 10.6% |
-| Categories | 50 | 3 | 2.0 | 31.4% |
-| Sellers | 187 | 1 | 0.5 | 43.1% |
+| States | 25 | 6 | 4.0 |
+| Categories | 50 | 3 | 2.0 |
+| Sellers | 187 | 1 | 0.5 | 
 
-(Chance probabilities were computed separately with an exact hypergeometric calculation, not by the SQL query.)
 
 **Reading:**
 
 - **States persist strongly.** Flagged states had a 2018 late rate about two and a half times that of unflagged states. The geography of lateness is a stable feature, which supports regional action.
-- **Sellers persist modestly.** Flagged sellers stayed somewhat later than average (lift 1.25), but the exact worst-10 list barely overlaps. **Do not publish a named worst-seller list as if it were stable.** The flag-based comparison is more reliable than the top-10 overlap, because the top-10 list ranks on raw late rate, which is very noisy at around 30 orders.
+- **Sellers persist modestly.** Flagged sellers stayed somewhat later than average (lift 1.25), but the exact worst-10 list barely overlaps. The flag-based comparison is more reliable than the top-10 overlap, because the top-10 list ranks on raw late rate, which is very noisy at around 30 orders.
 - **Categories show no persistence.** Category is not a useful lever on its own.
 - None of the top-10 overlaps is clearly beyond chance on its own, which is why the flagged-versus-unflagged comparison carries the conclusions.
 
@@ -204,7 +203,6 @@ PI and SE also show large rises (PI 3.0% to 21.7%; SE 7.3% to 20.3%) but rest on
 - **It happens even when the seller handed over on time**, so the rise in lateness is not only a seller-handover story: the carrier stage (or the promise for it) contributes substantially.
 - **The share over window rose in 23 of the 25 states shown.** It fell only in AL (32.6% to 26.3%, from a thin base of 92 orders) and AM (5.1% to 3.8%).
 - **Two mechanisms appear.** (1) Several north-eastern states lost cushion mainly because the **allowed window was shortened** in 2018 (PI, MA, CE, PE, SE, BA, RN), sometimes alongside slower transit; PA and ES are more clearly slower transit. (2) Large southern and south-eastern states (RJ, MG, RS, PR, SP, MS) kept roughly the **same median cushion yet saw the share over window rise**, which points to a reliability problem in the tail that medians cannot show.
-- **RJ is the biggest contributor by volume** (derived: about 12% of 2018 orders in the table but about 20% of 2018 overruns; SP about 43% of orders but about 32% of overruns).
 - **Revised reading.** An earlier tentative view was that delivery slowed and promises did not tighten. At the national median that still holds (allowed window 18 to 17), but by state the allowed window shrank in several north-eastern states. The accurate reading is: *nationally the typical order is unchanged and the tail got heavier; regionally, some states had tighter windows and some had slower transit.*
 - Remote northern states (AM, AC, RO) had longer windows in 2018 but on 30 to 110 orders per year, so are treated as directional only.
 
@@ -224,14 +222,13 @@ Delivered orders, January 2017 to August 2018, latest review per order. Bin boun
 | Late over 30 days | 311 | 64.3% | 13.2% | 2.03 | 68.5% |
 | **All orders** | **95,502** | **9.7%** | **59.3%** | **4.16** | **12.8%** |
 
-**Findings (derived figures cross-checked against the counts table):**
+**Findings:**
 
 - **A threshold, not a slope.** The 1-star share is 6.5% to 8.5% for early or on-time orders, 25.1% at 1 to 3 days late (about three times the on-the-date level) and 58.5% at 4 to 7 days late.
 - **The damage saturates after about a week.** The 8 to 14 and 15 to 30 day bins are almost identical (70.9% and 70.8%). Crossing the threshold matters more than how far past it an order goes.
 - **Earliness is rewarded:** the highest 5-star share (63.7%) and lowest 1-star share (6.5%) are for orders 8 or more days early, against 50.6% and 8.5% on the estimated date.
 - **Late orders are a small share of reviews but a large share of bad ones.** Late orders: 6,320 reviews (6.6%) and 3,397 one-star reviews, **36.6% of all 1-star reviews**. Orders 4 or more days late: 4,469 reviews (4.7%) and 2,932 one-star reviews (31.6%). About 71% of reviewed late orders were 4 or more days late.
 - **Lateness is a major but partial driver.** Orders on time or early account for 5,884 one-star reviews, **63.4%** of the total, so removing lateness would not remove most bad reviews. Other causes (product, seller and so on) were not examined.
-- **Excess 1-star reviews.** Using the on-the-date share (8.5%) as the baseline, the late bins show about 2,860 excess 1-star reviews (30.8% of all 1-star reviews); using the on-time-or-early share (6.6%) gives about 2,980 (32.1%). This is an **upper bound** that assumes all the excess is caused by lateness.
 - The over-30-days bin rebounds slightly (64.3% 1-star) on only 311 reviews. The reason is not established and nothing is read into it.
 
 ### 4.5 Repeat business
