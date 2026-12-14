@@ -139,6 +139,14 @@ Delivered orders with a delay of 50 days or more (**121 orders**) were checked f
 - Dispersion beyond chance is measured with funnel plots (late rate against volume, with 95% and 99.8% limits, and a widened-limits version) flag entities later than chance explains.
 - Sellers and categories use an **order-and-entity pair** counting rule: an order with items from two sellers appears under both.
 
+**Funnel plots (late rate against volume, January 2017 to August 2018):**
+
+![Funnel plot: late rate by state](images/funnel_late_rate_by_state.png)
+
+![Funnel plot: late rate by product category](images/funnel_late_rate_by_category.png)
+
+![Funnel plot: late rate by seller](images/funnel_late_rate_by_seller.png)
+
 **Persistence check: do the worst entities stay the worst?** Period 1 is 2017 and period 2 is January to August 2018. An entity is flagged when it has at least 30 orders and the lower end of its 95% interval for late rate is above that period's overall late rate. Only entities with at least 30 orders in both periods are compared.
 
 | Dimension | Eligible entities | Flagged in 2017 | Late rate in Jan to Aug 2018, flagged (lift) | Late rate, not flagged (lift) | All eligible |
@@ -165,7 +173,21 @@ Delivered orders with a delay of 50 days or more (**121 orders**) were checked f
 
 ### 4.3 Seller, carrier or promise?
 
-**Cause breakdown (method run).** Each delivered order in January to August of both years gets one label: (1) late with seller handover late, (2) late with seller on time (carrier or promise), (3) on time despite late handover, (4) on time with handover on time. Handover is late when the carrier handover is after the latest shipping limit date among the order's items, in whole days. Causes 1 and 2 together are the late rate. **[TO FILL: counts and shares per cause per year, the percentage-point change per cause, and the count of orders excluded for missing item rows or carrier dates.]**
+**Cause breakdown (method run).** Each delivered order in January to August of both years gets one label: (1) late with seller handover late, (2) late with seller on time (carrier or promise), (3) on time despite late handover, (4) on time with handover on time. Handover is late when the carrier handover is after the latest shipping limit date among the order's items, in whole days. Causes 1 and 2 together are the late rate. The four labels cover every delivered order in the window (20,596 in 2017 and 55,214 in 2018), so no orders were excluded for missing item rows or carrier dates.
+
+| Cause | Orders 2017 | Orders 2018 | Share of delivered 2017 | Share of delivered 2018 | Change (pct points) |
+|---|---|---|---|---|---|
+| 1. Late: seller handover late | 172 | 978 | 0.84% | 1.77% | +0.94 |
+| 2. Late: seller on time (carrier or promise) | 432 | 3,732 | 2.10% | 6.76% | +4.66 |
+| 3. On time despite late handover | 1,046 | 2,122 | 5.08% | 3.84% | -1.24 |
+| 4. On time, handover on time | 18,946 | 48,382 | 91.99% | 87.63% | -4.36 |
+
+Among late orders only (causes 1 and 2):
+
+| Cause | Share of late orders 2017 | Share of late orders 2018 | Average days late 2017 | Average days late 2018 |
+|---|---|---|---|---|
+| 1. Late: seller handover late | 28.5% | 20.8% | 7.31 | 10.09 |
+| 2. Late: seller on time (carrier or promise) | 71.5% | 79.2% | 10.50 | 10.72 |
 
 **Carrier window versus actual transit, by destination state.** *Allowed window* = estimated delivery date minus shipping limit date; *transit* = carrier handover to delivery; *cushion* = median allowed window minus median transit. Only orders where the seller handed over on time are used, to isolate the carrier stage. States need at least 30 orders in each year.
 
@@ -199,8 +221,11 @@ PI and SE also show large rises (PI 3.0% to 21.7%; SE 7.3% to 20.3%) but rest on
 
 **Findings:**
 
+- **Most of the rise is in orders where the seller handed over on time.** Cause 2 accounts for 4.66 of the 5.60 point rise in the late rate (about 83%), and its share of late orders went from 71.5% to 79.2%. Cause 2 orders grew about 8.6 times against about 5.7 times for cause 1. Cause 2 mixes carrier slowness and over-tight promises, so this points at the carrier stage and the promise, not at which of the two.
+- **Sellers did not hand over late more often; late handovers turned into late deliveries more often.** Orders with a late handover (causes 1 and 3) were about 5.9% of delivered orders in 2017 (1,218) and 5.6% in 2018 (3,100). The share of those that arrived late rose from about 14% to about 32%, which is why cause 3 shrank by 1.24 points while cause 1 grew. This fits a thinner delivery buffer. It is co-occurrence, not proof.
+- **Severity moved only for seller-late orders.** Average days late for cause 1 rose from 7.31 to 10.09, while cause 2 stayed near 10.5 to 10.7. In 2017 seller-on-time late orders were clearly the more severe group (10.50 against 7.31 days); by 2018 the gap had largely closed.
 - **The rise is in the tail, not the typical order.** Medians barely moved nationally, but the share of orders overrunning the carrier window rose from 4.7% to 12.2% (about 2.6 times, with a sampling interval of only about 0.3 points either way).
-- **It happens even when the seller handed over on time**, so the rise in lateness is not only a seller-handover story: the carrier stage (or the promise for it) contributes substantially.
+- **It happens even when the seller handed over on time.** The 19,378 and 52,114 orders in the national row are exactly causes 2 and 4 combined. Among them, the late rate (delivered after the estimate) rose from about 2.2% to about 7.2%, below the 4.7% to 12.2% share over window, which is consistent with share over window being an upper bound. The rise in lateness is therefore not only a seller-handover story: the carrier stage (or the promise for it) contributes substantially.
 - **The share over window rose in 23 of the 25 states shown.** It fell only in AL (32.6% to 26.3%, from a thin base of 92 orders) and AM (5.1% to 3.8%).
 - **Two mechanisms appear.** (1) Several north-eastern states lost cushion mainly because the **allowed window was shortened** in 2018 (PI, MA, CE, PE, SE, BA, RN), sometimes alongside slower transit; PA and ES are more clearly slower transit. (2) Large southern and south-eastern states (RJ, MG, RS, PR, SP, MS) kept roughly the **same median cushion yet saw the share over window rise**, which points to a reliability problem in the tail that medians cannot show.
 - **Revised reading.** An earlier tentative view was that delivery slowed and promises did not tighten. At the national median that still holds (allowed window 18 to 17), but by state the allowed window shrank in several north-eastern states. The accurate reading is: *nationally the typical order is unchanged and the tail got heavier; regionally, some states had tighter windows and some had slower transit.*

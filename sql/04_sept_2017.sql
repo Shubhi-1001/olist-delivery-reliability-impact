@@ -44,7 +44,7 @@ SELECT o.order_id,
        o.order_purchase_timestamp,
        c.customer_state,
        DATEDIFF(day, o.order_estimated_delivery_date, o.order_delivered_customer_date) AS delay_days
-INTO #sep17_clusterr
+INTO #sep17_cluster
 FROM orders o
 JOIN customers c ON c.customer_id = o.customer_id
 WHERE o.order_status = 'delivered'
@@ -54,7 +54,7 @@ WHERE o.order_status = 'delivered'
 
 -- A) when were these orders purchased?
 SELECT FORMAT(order_purchase_timestamp, 'yyyy-MM') AS purchase_month, COUNT(*) AS orders
-FROM #sep17_cluster
+FROM #sep17_clusterr
 GROUP BY FORMAT(order_purchase_timestamp, 'yyyy-MM')
 ORDER BY purchase_month;
 
